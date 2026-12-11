@@ -41,7 +41,6 @@ It contains all the modules available in the project
 * ### Bean Transformer
 
 ```xml
-
 <dependency>
     <groupId>com.expediagroup.beans</groupId>
     <artifactId>bull-bean-transformer</artifactId>
