@@ -10,7 +10,7 @@ jobs:
     name: "BULL Release"
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - name: "Cache Maven repository"
         uses: actions/cache@v6.1.0
         with:
@@ -29,7 +29,7 @@ jobs:
         run: |
           mvn versions:set -D newVersion=${TAG_NAME}
       - name: "JDK set-up"
-        uses: actions/setup-java@v6
+        uses: actions/setup-java@v6.3.0
         with:
           java-version: '26'
           distribution: 'temurin'
@@ -41,7 +41,7 @@ jobs:
           gpg-passphrase: GPG_PASSPHRASE # env variable for GPG private key passphrase
           settings-path: ${{ github.workspace }}
       - name: "Build and Test execution"
-        uses: nick-invision/retry@v4
+        uses: nick-fields/retry@v4.0.0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SOURCE_BRANCH: ${{ steps.build_info.outputs.SOURCE_BRANCH }}
@@ -57,7 +57,7 @@ jobs:
         run: |
           mvn org.apache.maven.plugins:maven-site-plugin:site javadoc:aggregate -P site-release -Dorg.slf4j.simpleLogger.log.org.apache.maven.cli.transfer.Slf4jMavenTransferListener=warn -q -DskipTests=true
       - name: "Deploy GitHub Pages"
-        uses: peaceiris/actions-gh-pages@v4
+        uses: peaceiris/actions-gh-pages@v4.1.0
         with:
           personal_token: ${{ secrets.GH_PERSONAL_ACCESS_TOKEN }}
           publish_dir: ./target/site
@@ -73,7 +73,7 @@ jobs:
           # _remote.repositories files to the Central bundle, which Central rejects ("content that does NOT have a .pom file").
           ./mvnw deploy --settings $GITHUB_WORKSPACE/settings.xml -B -U -P release -DskipTests=true
       - name: "Send Slack Notification"
-        uses: rtCamp/action-slack-notify@v2
+        uses: rtCamp/action-slack-notify@v2.4.1
         env:
           SLACK_CHANNEL: releases
           SLACK_COLOR: ${{ job.status }}
