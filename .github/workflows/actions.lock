@@ -24,7 +24,7 @@ workflows:
     '.github/workflows/github-pr-coverage-comment.yml':
         - 'actions/download-artifact@v8.0.2'
         - 'dawidd6/action-download-artifact@v28'
-        - 'marocchino/sticky-pull-request-comment@v3.0.5'
+        - 'marocchino/sticky-pull-request-comment@v4.0.0'
     '.github/workflows/github-pr-coverage.yml':
         - 'actions/cache@v6.1.0'
         - 'actions/checkout@v7.0.1'
@@ -79,9 +79,9 @@ dependencies:
         commit: 'sha1-698a1d4d0ff1794152a93c03ee8ca5e03a310d4e'
         owner_id: 168084
         repo_id: 271813698
-    'marocchino/sticky-pull-request-comment@v3.0.5':
-        ref: 'v3.0.5'
-        commit: 'sha1-5770ad5eb8f42dd2c4f34da00c94c5381e49af88'
+    'marocchino/sticky-pull-request-comment@v4.0.0':
+        ref: 'v4.0.0'
+        commit: 'sha1-ce9fea08e4be7d9049893dc16adce10d344b6b2c'
         owner_id: 128431
         repo_id: 223043916
     'nick-fields/retry@v4.0.0':
