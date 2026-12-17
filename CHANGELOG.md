@@ -2,6 +2,9 @@
 
 All notable changes to this project will be documented in this file.
 
+### Unreleased
+* Fixes `BigDecimalConversionProcessor.convertBigInteger` truncating values to 32 bits via `intValue()`; for example `4294967296` previously became `0` and `Long.MAX_VALUE` became `-1`. The conversion now preserves the full value, making it symmetric with `BigIntegerConversionProcessor.convertBigDecimal`
+
 ### [3.0.1] 2026.03.30
 * Fixes an issue that was preventing the transformation of Kotlin classes with default parameter values
 * Fixes MissingFieldException when mapping a root-level primitive field into a nested destination object via `withFieldMapping` (issue #559)

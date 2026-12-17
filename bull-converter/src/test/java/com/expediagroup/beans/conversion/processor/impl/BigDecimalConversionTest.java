@@ -1,5 +1,5 @@
 /**
- * Copyright (C) 2019-2024 Expedia, Inc.
+ * Copyright (C) 2019-2026 Expedia, Inc.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -37,6 +37,16 @@ import com.expediagroup.beans.conversion.error.TypeConversionException;
  * Unit test for {@link  BigDecimalConversionProcessor}.
  */
 public class BigDecimalConversionTest extends AbstractConversionTest {
+    /**
+     * Number of bits in an int, the boundary above which values were previously truncated.
+     */
+    private static final int INT_BITS = 32;
+
+    /**
+     * A bit position beyond the range of a long.
+     */
+    private static final int BEYOND_LONG_BITS = 100;
+
     /**
      * The class to be tested.
      */
@@ -205,6 +215,54 @@ public class BigDecimalConversionTest extends AbstractConversionTest {
 
         // THEN
         assertThat(actual).isZero();
+    }
+
+    /**
+     * Tests that the method {@code convertBigInteger} preserves values outside the 32-bit int range.
+     * @param testCaseDescription the test case description
+     * @param valueToConvert the value to be converted
+     */
+    @Test(dataProvider = "largeBigIntegerValues")
+    public void testConvertBigIntegerShouldPreserveLargeValues(final String testCaseDescription, final BigInteger valueToConvert) {
+        // GIVEN
+        BigDecimal expected = new BigDecimal(valueToConvert);
+
+        // WHEN
+        BigDecimal actual = underTest.convertBigInteger().apply(valueToConvert);
+
+        // THEN
+        assertThat(actual).isEqualTo(expected);
+    }
+
+    /**
+     * Creates the parameters to be used for testing that the method {@code convertBigInteger} preserves large values.
+     * @return parameters to be used for testing that the method {@code convertBigInteger} preserves large values.
+     */
+    @DataProvider
+    private Object[][] largeBigIntegerValues() {
+        return new Object[][]{
+                {"Tests that the method does not truncate 2^32", BigInteger.ONE.shiftLeft(INT_BITS)},
+                {"Tests that the method does not truncate Integer.MAX_VALUE + 1", BigInteger.valueOf(Integer.MAX_VALUE).add(BigInteger.ONE)},
+                {"Tests that the method does not truncate Long.MAX_VALUE", BigInteger.valueOf(Long.MAX_VALUE)},
+                {"Tests that the method does not truncate Long.MIN_VALUE", BigInteger.valueOf(Long.MIN_VALUE)},
+                {"Tests that the method does not truncate a value beyond the long range", BigInteger.ONE.shiftLeft(BEYOND_LONG_BITS)}
+        };
+    }
+
+    /**
+     * Tests that the conversion from BigInteger to BigDecimal and back is lossless.
+     */
+    @Test
+    public void testConvertBigIntegerRoundTripShouldBeLossless() {
+        // GIVEN
+        BigInteger value = BigInteger.valueOf(Long.MAX_VALUE);
+
+        // WHEN
+        BigInteger actual = new BigIntegerConversionProcessor().convertBigDecimal()
+                .apply(underTest.convertBigInteger().apply(value));
+
+        // THEN
+        assertThat(actual).isEqualTo(value);
     }
 
     @Test
