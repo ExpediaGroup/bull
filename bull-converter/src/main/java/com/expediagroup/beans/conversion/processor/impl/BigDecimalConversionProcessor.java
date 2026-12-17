@@ -123,7 +123,7 @@ public final class BigDecimalConversionProcessor implements ConversionProcessor<
      */
     @Override
     public Function<BigInteger, BigDecimal> convertBigInteger() {
-        return val -> valueOf(val.intValue());
+        return BigDecimal::new;
     }
 
     /**
