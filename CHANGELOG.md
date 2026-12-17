@@ -2,6 +2,9 @@
 
 All notable changes to this project will be documented in this file.
 
+### [4.0.1] 2026.12.17
+* Fixes `BigDecimalConversionProcessor.convertBigInteger` truncating values to 32 bits via `intValue()`; for example `4294967296` previously became `0` and `Long.MAX_VALUE` became `-1`. The conversion now preserves the full value, making it symmetric with `BigIntegerConversionProcessor.convertBigDecimal`
+
 ### [4.0.0] 2026.10.14
 * **BREAKING**: the minimum required JDK is now 21 (previously 17), required by virtual threads. Use the 3.x line for older JDKs
 * Add `RecordUtils`, an opt-in utility for Java Record introspection (components, names, types, canonical constructor)

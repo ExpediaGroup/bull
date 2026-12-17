@@ -2,6 +2,9 @@
 
 All notable changes to this project will be documented in this file.
 
+### [2.1.8-jdk11] 2026.12.17
+* Fixes `BigDecimalConversionProcessor.convertBigInteger` truncating values to 32 bits via `intValue()`; for example `4294967296` previously became `0` and `Long.MAX_VALUE` became `-1`. The conversion now preserves the full value, making it symmetric with `BigIntegerConversionProcessor.convertBigDecimal`
+
 ### [2.1.7-jdk11] 2026.04.01
 * Refactors `TransformerImpl` to use direct field access via reflection utilities instead of string-literal field names, improving maintainability and robustness
 * Eliminates redundant `ThreadLocal` initialisation by reusing the existing `rootSourceStack` instance
