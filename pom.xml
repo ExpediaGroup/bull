@@ -53,7 +53,7 @@
         <apache.commons-lang3.version>3.22.0</apache.commons-lang3.version>
         <!-- testing dependencies -->
         <mockito-core.version>5.24.0</mockito-core.version>
-        <testng.version>7.12.0</testng.version>
+        <testng.version>7.13.0</testng.version>
         <assertj-core.version>3.27.7</assertj-core.version>
         <joda-time.version>2.15.2</joda-time.version>
         <kotlin.version>2.5.0</kotlin.version>
